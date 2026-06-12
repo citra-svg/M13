@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memahami User Management pada Database</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            line-height: 1.8;
+            background-color: #f4f6f9;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+        }
+
+        pre {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+        code {
+            font-family: Consolas, monospace;
+        }
+
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Memahami User Management pada Database: CREATE USER, GRANT, REVOKE, dan DROP USER</h1>
+
+    <p>
+        Praktikum minggu ini membahas materi User Management pada sistem basis data.
+        User Management merupakan proses pengelolaan pengguna serta pengaturan hak akses
+        terhadap objek-objek database. Materi ini penting karena berkaitan langsung dengan
+        keamanan data dan pengendalian akses pengguna dalam sebuah sistem informasi.
+    </p>
+
+    <p>
+        Dalam lingkungan database yang digunakan oleh banyak pengguna, tidak semua user
+        memiliki kebutuhan akses yang sama. Oleh karena itu, administrator database harus
+        dapat mengatur siapa yang berhak melihat, menambah, mengubah, atau menghapus data.
+        Pengaturan tersebut dilakukan melalui berbagai perintah yang mendukung manajemen
+        pengguna dan privilege.
+    </p>
+
+    <h2>CREATE USER</h2>
+
+    <p>
+        Perintah <b>CREATE USER</b> digunakan untuk membuat akun pengguna baru pada
+        database. User yang telah dibuat dapat diberikan hak akses tertentu sesuai
+        kebutuhan organisasi atau sistem yang digunakan.
+    </p>
+
+<pre><code>CREATE USER 'siti'@'localhost'
+IDENTIFIED BY 'rahasia';</code></pre>
+
+    <p>
+        Setelah user berhasil dibuat, akun tersebut akan terdaftar dalam sistem dan siap
+        diberikan hak akses sesuai tugas dan tanggung jawab pengguna.
+    </p>
+
+    <h2>GRANT</h2>
+
+    <p>
+        Perintah <b>GRANT</b> digunakan untuk memberikan hak akses kepada user.
+        Hak akses yang umum digunakan meliputi SELECT, INSERT, UPDATE, dan DELETE.
+        Dengan adanya privilege ini, administrator dapat mengontrol aktivitas yang
+        dapat dilakukan pengguna terhadap suatu tabel.
+    </p>
+
+<pre><code>GRANT SELECT, INSERT
+ON mahasiswa
+TO 'siti'@'localhost';</code></pre>
+
+    <p>
+        Query di atas memberikan hak untuk melihat data dan menambahkan data
+        pada tabel mahasiswa kepada user bernama siti.
+    </p>
+
+    <h2>REVOKE</h2>
+
+    <p>
+        Selain memberikan hak akses, administrator juga dapat mencabut privilege
+        yang telah diberikan menggunakan perintah <b>REVOKE</b>. Perintah ini
+        digunakan ketika suatu hak akses sudah tidak diperlukan atau perlu dibatasi
+        demi menjaga keamanan data.
+    </p>
+
+<pre><code>REVOKE INSERT
+ON mahasiswa
+FROM 'siti'@'localhost';</code></pre>
+
+    <p>
+        Setelah perintah dijalankan, user masih dapat melakukan SELECT,
+        namun tidak lagi memiliki hak INSERT pada tabel mahasiswa.
+    </p>
+
+    <h2>DROP USER</h2>
+
+    <p>
+        Perintah <b>DROP USER</b> digunakan untuk menghapus akun pengguna dari
+        sistem database. Ketika user dihapus, seluruh hak akses yang dimilikinya
+        juga akan ikut hilang sehingga pengguna tersebut tidak lagi dapat
+        mengakses database.
+    </p>
+
+<pre><code>DROP USER 'siti'@'localhost';</code></pre>
+
+    <p>
+        Perintah ini biasanya digunakan ketika akun sudah tidak digunakan atau
+        pengguna tidak lagi memerlukan akses ke database.
+    </p>
+
+    <h2>Kesimpulan</h2>
+
+    <p>
+        Materi User Management memberikan pemahaman mengenai cara mengelola pengguna
+        dan hak akses dalam database. Melalui penggunaan perintah CREATE USER,
+        GRANT, REVOKE, dan DROP USER, administrator dapat mengontrol akses pengguna
+        terhadap data sehingga keamanan dan integritas database tetap terjaga.
+    </p>
+
+    <p>
+        Praktikum ini menunjukkan bahwa pengelolaan hak akses merupakan bagian penting
+        dalam administrasi database karena membantu memastikan setiap pengguna hanya
+        dapat melakukan aktivitas yang sesuai dengan kewenangannya.
+    </p>
+
+</div>
+
+</body>
+</html>
+```
